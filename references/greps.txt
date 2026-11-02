@@ -11,6 +11,7 @@ north star
 gold ?mine|treasure trove
 secret sauce
 honest (take|answer|opinion|behavior)
+honest (constants|validation)
 (let me|[Ii]('ll| will)) be (straight|honest|direct|blunt|frank|real)
 to be (honest|frank|blunt)
 [Ll]et me be clear
@@ -55,6 +56,8 @@ holistic
 myriad|plethora
 testament to
 underscores the
+(highlight(s|ing)|underscor(es|ing)) (the |its )?(importance|potential)
+experts agree|studies (have shown|show)
 streamlin(e|ed|ing)
 foster(s|ed|ing)?( |$)
 empower|elevate the

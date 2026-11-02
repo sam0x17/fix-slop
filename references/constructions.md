@@ -1,12 +1,12 @@
 # Constructions
 
-Each entry: the shape, why it reads as generated, and a rewrite from a technical context.
+Each entry describes a pattern, the problem it can cause, and a rewrite from a technical context. These are editorial cues, not authorship tests. Keep useful distinctions, accurate parallelism, established terminology, and repetition that serves the reader.
 
 ## The negation-contrast
 
 Shapes: "That's not X, it's Y." / "This isn't just X. It's Y." / "X isn't the problem. Y is." / "less about X than Y" / "The real X is Y." / "That's worse than X: it's Y."
 
-The tell: the writer invents a wrong position (X) purely to knock it down, which adds a sentence of length and zero information. LLMs emit this at a rate no human matches, and several per document is a signature.
+The problem: the writer invents a wrong position (X) purely to knock it down, adding length without information. Repetition makes ordinary explanations sound like a succession of rebuttals.
 
 Rewrite: state Y. If X is a position someone actually holds, attribute it and address it as its own point.
 
@@ -16,11 +16,13 @@ Before:
 After:
 > The response gives no signal to fall back to raw decoding, and "no extensions" is itself a wrong answer a consumer will act on.
 
+Related shapes: an imaginary misconception followed by a reveal ("Retries are often treated as a reliability fix. That description is incomplete"), an unprompted defense ("That is not an omission"), or a theatrical limit ("This does not cover every conceivable failure"). State the reason or actual boundary: "The analysis covers crash failures; Byzantine failures are outside its scope." Keep corrections to documented misconceptions and answers to objections the reader needs addressed.
+
 ## Praise inflation
 
 Shape: an evaluative adjective stack in front of a thing being reviewed, usually AI-generated. "This is an unusually disciplined implementation of the pattern."
 
-The tell: review language that grades instead of describing. A human reviewer says what the code does, where it breaks, and what to change.
+The problem: review language that grades instead of describing what the code does, where it breaks, and what to change. Claims that a result is groundbreaking or transformative need the actual contribution and evidence.
 
 Rewrite: replace the grade with the observation that motivated it.
 
@@ -67,7 +69,21 @@ Rewrite: plain paragraphs, or real headings if the document is long enough to na
 
 Shape: "wallets, explorers, and indexers", "no consensus, runtime, or SVM surface", three parallel clauses closing a paragraph.
 
-The tell: rhythm filling in for content; the third item is usually the weakest. Two items or an honest "e.g." reads as chosen rather than generated. Keep three when all three are load... when all three carry distinct weight the reader needs.
+The problem: rhythm filling in for content. Keep the items that carry distinct information, regardless of their number.
+
+## Engineered symmetry and counting
+
+Shapes: "One filter, two notations", "Four facts stand out", or mirrored sentences that make different mechanisms sound equivalent.
+
+The problem: headings and summaries fitted to a memorable count, or claims made too categorical to preserve parallel wording. Numbered procedures, real comparisons, and lists of distinct findings are useful; the count itself is not a fault.
+
+Before:
+> The cache guarantees fast reads, and the queue guarantees reliable writes.
+
+After, when these are the supported claims:
+> Cache hits avoid a database read. The queue retries failed writes until the retry limit is reached.
+
+Rewrite from the actual evidence; do not invent mechanisms or guarantees to fill the parallel slots.
 
 ## Mic-drop closers
 
@@ -75,11 +91,31 @@ Shape: final one-sentence paragraph engineered for quotability. "That turns 'cha
 
 Rewrite: end on the concrete ask, the number, or the next step. If the last sentence would work as a conference-talk slide, replace it.
 
+## Slogans and moralized precision
+
+Shapes: headings such as "Structure beats tuning" or "An Operational Playbook"; approving labels such as "honest constants" and "honest validation"; a specific result followed by a general admonition such as "More computation is not always better".
+
+The problem: branding or a lesson replaces the finding. Name the procedure, observed result, or relevant property. Keep established technical terms when used in their defined sense, such as "honest" sample splitting in causal inference.
+
+Before:
+> Honest validation matters. The validation split must exclude records used for tuning.
+
+After:
+> The validation split must exclude records used for tuning.
+
 ## Summary pivots
 
 Shape: "So:", "Bottom line:", "The upshot:" introducing a restatement of the previous two paragraphs.
 
 Rewrite: cut the restatement. In long documents, a real "Summary" heading at the top beats a disguised one at the bottom.
+
+## Repeated roadmaps, caveats, and recaps
+
+Shapes: a chapter opening promises the same material the previous chapter's ending just advertised; a caveat appears twice nearby; a box repeats the preceding paragraph's advice.
+
+The problem: the reader repeatedly encounters the same content without an added explanation, consequence, or useful reference.
+
+Rewrite: keep the material where the reader needs it. Retain a recap, warning, or self-contained box when it serves navigation or a distinct reading path. Preserve a limitation alongside a claim that might otherwise be read too broadly.
 
 ## Rhetorical questions
 
@@ -87,19 +123,45 @@ Shape: "So what does this mean for validators?" followed by the answer.
 
 Rewrite: the answer, as a sentence about validators.
 
+Across a document, also watch for repeated "Here the question changes", "What the bound says", "Why it holds", and tour-guide transitions such as "Back to finance". Use headings that identify the topic and transitions that explain the connection. Keep questions that organize a real inquiry and tutorial headings that help the intended audience.
+
 ## Both-sides reflex
 
 Shape: every judgment followed by "That said, ..." or "To be fair, ...".
 
-Rewrite: keep the counterpoint only when it changes the reader's decision. One per document is plenty; the reflexive version reads as liability management.
+Rewrite: keep counterpoints that change the claim's interpretation or the reader's decision. Remove ritual balancing that adds no relevant qualification.
 
 ## Anthropomorphized rhetoric
 
 Shape: "the numbers tell a story", "the diff wants to be three commits", "this API is begging for misuse".
 
-Scope: ordinary technical subjects are exempt ("the parser rejects", "the runtime writes"). The tell is abstractions performing human drama.
+Scope: ordinary technical subjects are exempt ("the parser rejects", "the runtime writes"). The tell is abstractions performing human drama. For mathematical objects assigned preferences ("the estimator prefers infinite shrinkage"), state the optimization criterion and limiting behavior when that is what the result establishes.
 
 Rewrite: name the person or state the property. "The diff mixes three unrelated changes; split it."
+
+## Repeated or forced metaphors
+
+Shapes: "What batching buys", "What caching buys", "the information purchased by smoothness", "freeze the geometry".
+
+The problem: one conversational device is applied to unrelated results, or the metaphor obscures a concrete relationship. State the effect: "Batching reduces the number of network requests." Keep useful analogies and literal cost, pricing, or budget terminology where those are the subject.
+
+## Empty explanatory endings
+
+Shape: a sentence ends with "highlighting the importance of..." or "underscoring its potential..." without explaining a connection.
+
+Before:
+> The benchmark showed fewer allocations, highlighting the importance of buffer reuse.
+
+After:
+> The benchmark showed fewer allocations with buffer reuse.
+
+Rewrite: remove the approving tail or supply the causal connection when the evidence supports it. Do not turn an observed association into a causal claim.
+
+## Vague attribution
+
+Shapes: "Experts agree", "studies have shown", "widely regarded as" without an identifiable source supporting the claim.
+
+Rewrite: name an available verified source and the claim it supports. Otherwise qualify or remove the unsupported assertion, or flag the missing source when the claim is material. Preserve attribution and disagreements; do not invent a citation or turn an attributed claim into an unqualified fact. A prose edit does not by itself require a literature search.
 
 ## User instructions phrased as behavior descriptions
 

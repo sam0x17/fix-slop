@@ -1,6 +1,6 @@
 # Phrase Lists
 
-Three tiers. Tier 1 is banned outright. Tier 2 is banned as framing (the sentence usually survives with the phrase deleted). Tier 3 is lexical slop: each use needs a reason, and two uses in one document is a pattern.
+Three tiers. Tier 1 is banned by house style within the editable-prose scope in SKILL.md. Tier 2 is banned as framing (the sentence usually survives with the phrase deleted). Tier 3 needs contextual judgment: repetition is a reason to inspect the passage, not an automatic reason to replace a term. These lists do not establish authorship.
 
 ## Tier 1: banned outright
 
@@ -13,6 +13,8 @@ Sycophancy and fake candor:
 - "I'll be honest" / "to be honest" / "to be frank" / "to be blunt"
 - "honest take" / "my honest opinion"
 - "Let me be clear" / "make no mistake"
+
+Related cue: "honest constants" or "honest validation" used as approval rather than a defined property. Name the property instead. Preserve established technical uses such as "honest" sample splitting in causal inference.
 
 Praise inflation (typically about AI-generated artifacts):
 
@@ -89,12 +91,15 @@ Cross-model, grounded in the slop-forensics essay lists plus long-standing commu
 - empower / unlock / elevate (abstract)
 - streamline / foster / bolster
 - underscores (verb) / highlights the importance of
+- groundbreaking / transformative (without the contribution and evidence)
 - testament to
 - boasts (as "features")
 - nuanced (as praise)
 - state-of-the-art / cutting-edge
 - best practices (without naming one)
 - performant (suspect, not banned: common in engineering, but "fast" with a number beats it)
+
+Keep precise domain uses such as "statistically significant", "robust estimator", and "leverage score". Do not replace repeated terminology merely to vary the prose. For unsupported "experts agree" or "studies have shown" claims and empty participial endings, see [constructions.md](constructions.md).
 
 ## Model-specific tics
 
