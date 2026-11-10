@@ -18,6 +18,8 @@ After:
 
 Related shapes: an imaginary misconception followed by a reveal ("Retries are often treated as a reliability fix. That description is incomplete"), an unprompted defense ("That is not an omission"), or a theatrical limit ("This does not cover every conceivable failure"). State the reason or actual boundary: "The analysis covers crash failures; Byzantine failures are outside its scope." Keep corrections to documented misconceptions and answers to objections the reader needs addressed.
 
+The same construction can span sentences: "It is not a wrong answer. It is a non-answer." Or it can invent an interlocutor: "'It thinks twice as long' is the obvious reading, and it is wrong." State the relevant distinction and its consequence without attributing a mistake to the reader. Preserve any difference between a missing answer and an incorrect one that affects the analysis.
+
 ## Praise inflation
 
 Shape: an evaluative adjective stack in front of a thing being reviewed, usually AI-generated. "This is an unusually disciplined implementation of the pattern."
@@ -38,6 +40,22 @@ Shapes: "It's worth noting that", "Importantly,", "Interestingly,", "One thing t
 
 Rewrite: delete the opener. If the sentence stops mattering without the opener, delete the sentence.
 
+Also watch for whole sentences that designate importance: "It is the leg that answers the actual question", "That is the part that matters", "That's the whole point". Name the question and the result that bears on it, using the available context. Keep a supported priority or ranking; "the only run that finished" conveys a result that "a run finished" loses.
+
+## Delayed or unclear referents
+
+Shapes: "The sixth is not", "There was just one problem", "the one gap that matters", followed later by the row, failure, or finding the reader needs.
+
+The problem: a placeholder postpones the subject or makes the reader recover it from an earlier passage.
+
+Before:
+> Five of the six runs share a timeout setting. The sixth does not. That is run F.
+
+After:
+> Run F has a different timeout setting from the other five runs.
+
+Use names and values already available in the text. Keep ordinary pronouns and ellipsis when the referent is clear; do not repeat a long identifier in every sentence or invent the missing detail.
+
 ## Meta-narration
 
 Shapes: "Let me walk through the layers.", "I'll now trace the call path.", "Let's dig into why."
@@ -57,6 +75,8 @@ Rewrite:
 
 > Fixes the parsing bug. Risk is minimal: display layer only.
 
+The same habit appears without bold or bullets: "The diagnosis is a coordination failure" can substitute a category for an account of what happened. State the observation before adding a label the reader needs. A taxonomy, glossary, comparison table, or checklist can use labels as an index; this catalog's headings serve that purpose.
+
 ## Bolded topic-sentence paragraphs
 
 Shape: "**The trigger.** Token-2022 added..." repeated for four paragraphs.
@@ -64,6 +84,16 @@ Shape: "**The trigger.** Token-2022 added..." repeated for four paragraphs.
 The tell: essay scaffolding imported into a comment. One document section heading is structure; a bolded phrase opening every paragraph is decoration.
 
 Rewrite: plain paragraphs, or real headings if the document is long enough to navigate.
+
+## Headings that hide their subject
+
+Shapes: "The one gap that does clear the bar", "What the data actually shows", or a rewrite into an equally vague noun phrase such as "Compatibility implications".
+
+The problem: the heading promises a finding or names a broad topic without helping the reader locate the section's content.
+
+Rewrite: name the concrete topic or supported finding. If the section is about retry limits, use "Retry limits" or "Retries stop after three failures" when that is the documented behavior. Read the heading on its own as a table-of-contents entry.
+
+Keep useful definition headings such as "What 'exhausted' means", question headings in an FAQ, and precise finding headings. Neither a noun phrase nor a full sentence is automatically better.
 
 ## Tricolon padding
 
@@ -85,11 +115,15 @@ After, when these are the supported claims:
 
 Rewrite from the actual evidence; do not invent mechanisms or guarantees to fill the parallel slots.
 
+Fragment cadence can supply the same forced rhythm: "Six legs. One GPU, one server build, one sampler, one question set." When the passage establishes a shared experimental setup, "All six runs used the same GPU, server build, sampler, and question set" conveys those conditions directly. Use the document's established term for a run; keep the count and each distinct control. Compact notes, CLI help, chat fragments, and a short sentence carrying a new fact can remain short.
+
 ## Mic-drop closers
 
 Shape: final one-sentence paragraph engineered for quotability. "That turns 'change my mind' into 'you don't have to.'"
 
-Rewrite: end on the concrete ask, the number, or the next step. If the last sentence would work as a conference-talk slide, replace it.
+Rewrite: end on the concrete ask, the number, or the next step. A short factual closer can stay. Cut a line that only restates the preceding finding as a moral, whether it is a separate paragraph or appended with "so".
+
+For "It is the kind of number that looks like evidence and is not", state the actual evidentiary limit from context. If that limit is already explicit, remove the recap; do not invent a methodological objection to replace it.
 
 ## Slogans and moralized precision
 
@@ -135,7 +169,7 @@ Rewrite: keep counterpoints that change the claim's interpretation or the reader
 
 Shape: "the numbers tell a story", "the diff wants to be three commits", "this API is begging for misuse".
 
-Scope: ordinary technical subjects are exempt ("the parser rejects", "the runtime writes"). The tell is abstractions performing human drama. For mathematical objects assigned preferences ("the estimator prefers infinite shrinkage"), state the optimization criterion and limiting behavior when that is what the result establishes.
+Scope: ordinary technical subjects are exempt ("the parser rejects", "the runtime writes", "the table shows the counts"). The tell is abstractions performing human drama. "The median hides it. The table shows it" needs a named discrepancy; a precise explanation that a median obscures rare delays can be useful. Do not force a human actor into every sentence. For mathematical objects assigned preferences ("the estimator prefers infinite shrinkage"), state the optimization criterion and limiting behavior when that is what the result establishes.
 
 Rewrite: name the person or state the property. "The diff mixes three unrelated changes; split it."
 
@@ -144,6 +178,8 @@ Rewrite: name the person or state the property. "The diff mixes three unrelated 
 Shapes: "What batching buys", "What caching buys", "the information purchased by smoothness", "freeze the geometry".
 
 The problem: one conversational device is applied to unrelated results, or the metaphor obscures a concrete relationship. State the effect: "Batching reduces the number of network requests." Keep useful analogies and literal cost, pricing, or budget terminology where those are the subject.
+
+An elaborate metaphor can also replace a direct judgment: "That is information loss wearing the costume of a style fix" becomes "The style edit removes information." Retain the specific loss if the passage identifies it.
 
 ## Empty explanatory endings
 
@@ -162,6 +198,42 @@ Rewrite: remove the approving tail or supply the causal connection when the evid
 Shapes: "Experts agree", "studies have shown", "widely regarded as" without an identifiable source supporting the claim.
 
 Rewrite: name an available verified source and the claim it supports. Otherwise qualify or remove the unsupported assertion, or flag the missing source when the claim is material. Preserve attribution and disagreements; do not invent a citation or turn an attributed claim into an unqualified fact. A prose edit does not by itself require a literature search.
+
+Do not turn missing evidence into a plausible explanation: "The logs omit the failure, suggesting the service recovered" does not establish recovery. State the limit of the evidence. Distinguish "the draft gives no source" from "no source exists"; the latter requires a search the edit may not include.
+
+## Unsupported certainty and verification labels
+
+Shapes: "plainly safe", "fully verified", "nothing can fail", or a compound such as "byte-identical" used as a verdict without its comparison.
+
+The problem: a quiet, confident tone can overstate evidence just as promotional language can. Removing dramatic framing does not establish the claim that remains.
+
+Before:
+> The fix is fully verified. All 46 parser tests pass.
+
+After:
+> All 46 parser tests pass.
+
+Name the check and its scope. Keep "byte-identical" when the bytes were compared, "silently" when the absence of a log or notification is established, and universal negatives over a bounded, checked set. Do not replace supported certainty with extra hedges.
+
+## Compressed syntax
+
+Shapes: unfamiliar stacks of nouns, an improvised verb that hides a relationship, a missing "that" that makes a clause hard to parse, or a long insertion separating a subject from its verb.
+
+Before:
+> The cache invalidation failure recovery logic runs on startup.
+
+After:
+> The code that recovers from failed cache invalidations runs on startup.
+
+Expand the relationship when it saves the reader a second reading. Keep established terms such as "foreign key constraint" and ordinary technical verbs such as "shard". Restore a connector or move a long list after the verb when needed; do not add words to a sentence that already reads clearly.
+
+## Context the reader does not share
+
+Shapes: a README explains what a function replaced without stating what it does; an instruction says "choose the options here" using a location known only from the editing conversation; a reply rebuilds background the other person already supplied before reaching its decision.
+
+For standalone documentation, state current behavior and include the context a newcomer needs. Keep history when the document is a changelog, migration guide, or other account of change. For a reply, lead with the answer or decision and retain the reasoning, qualifications, and references the recipient needs to assess it. Use the visible conversation to judge what is already shared; do not assume an unfamiliar audience knows it.
+
+Removing "now" or "no longer" is not enough. Read the resulting instruction without the previous version or the editing conversation, and check whether its subject, action, and relevant conditions are explicit.
 
 ## User instructions phrased as behavior descriptions
 

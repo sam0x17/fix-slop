@@ -8,6 +8,7 @@ Heavily modified fork of [stop-slop](https://github.com/hardikpandya/stop-slop) 
 - Em dashes are banned by house style. `->` replaces unicode arrows in editable prose; verbatim quotations, code, identifiers, and mathematical notation are preserved.
 - The construction catalog targets recurring rhetorical habits: negation-contrasts ("that's not X, it's Y"), sycophancy openers ("You're absolutely right!"), fake candor ("let me be straight with you"), praise inflation ("an unusually disciplined implementation"), the load-bearing/seams metaphor kit, mic-drop closers, bold-label bullet formalism. These are editing cues, not proof of AI authorship.
 - Edits preserve technical meaning, qualifications, attribution, and authorial voice. The document pass checks engineered symmetry, repeated exposition templates, duplicated caveats and recaps, empty connections, and unsupported authority.
+- Context and meaning checks catch delayed subjects, unhelpful headings, awkward compression, unsupported certainty, and documentation that assumes knowledge of an earlier version. Rewrites retain rankings, scope, and simultaneous conditions without inventing specifics.
 - Model-specific tic lists for Opus-era and Fable-era Claude, with a documented path to regenerate them empirically.
 - UI instructions use direct actions: "Enter to open", "Click Retry to run the job again". Ordinary technical subjects such as "the parser rejects invalid input" are fine.
 
@@ -34,7 +35,10 @@ ln -s ~/workspace/fix-slop ~/.claude/skills/fix-slop
 - Direct observation of Fable 5 output, including the session in which this skill was written
 - tautologer (@tautologer), screenshot of a post on shortcut hints: "Enter to open" in place of "Enter opens it"
 - User-supplied `scholarly-paper-revision` excerpt: preserving meaning and voice, judging patterns in context, and checking repetition across a document
+- User-supplied tic table (2026-11-10): delayed subjects, fragment cadence, and labels that replace observations; several examples also appear in declauding
+- [declauding v0.13.0](https://github.com/oaustegard/claude-skills/tree/declauding-v0.13.0/declauding), Oskar Austegard (MIT): context before sentence edits, construction examples, compressed syntax, and checks for lost claims or unsupported certainty
+- [humanizer v4.0.0](https://github.com/blader/humanizer/tree/b48c832f0f809c1b5658edbb838c2521b72f2413), Siqi Chen (MIT): audience context, preserving voice and claims, and avoiding speculative explanations for missing evidence
 
 ## License
 
-MIT. Portions copyright Hardik Pandya.
+MIT. Portions copyright Hardik Pandya, Oskar Austegard, and Siqi Chen.

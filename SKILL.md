@@ -3,7 +3,7 @@ name: fix-slop
 description: Strip LLM writing tells from technical prose (PR comments, reviews, design docs, commit messages, chat replies). Use when drafting or editing anything a human will read as your own writing.
 metadata:
   trigger: Drafting or editing technical prose; "make this not look AI-generated"; reviewing text before posting to GitHub, Slack, or a mailing list
-  sources: stop-slop (Hardik Pandya, MIT), slop-forensics (Sam Paech), jola.dev, session-observed Opus/Fable tics, tautologer shortcut-hint example, user-supplied scholarly-paper-revision excerpt
+  sources: stop-slop (Hardik Pandya, MIT), slop-forensics (Sam Paech), jola.dev, session-observed Opus/Fable tics, tautologer shortcut-hint example, user-supplied scholarly-paper-revision excerpt and tic table, declauding v0.13.0 (Oskar Austegard, MIT), humanizer v4.0.0 (Siqi Chen, MIT)
 ---
 
 # Fix Slop
@@ -11,6 +11,8 @@ metadata:
 Remove LLM tells from technical prose while keeping the properties technical writing needs. This is calibrated for PR comments, code reviews, design docs, SIMD/RFC discussions, commit messages, and chat. It is not an essay-style guide.
 
 Read enough surrounding text to understand the passage before editing. Stay within the requested scope and preserve the author's purpose, audience, voice, and useful structure. Keep technical distinctions, assumptions, qualifications, attribution, and informative examples. Do not replace precise terminology with simpler but inaccurate words or strengthen a claim while removing a hedge.
+
+Use supplied writing samples to guide the voice within the user's stated constraints. Keep the author's judgments, uncertainty, and deliberate rhythm; do not invent personal reactions to make a draft sound human. Specificity must come from the draft, supplied context, or sources actually checked for the task. A missing detail is a gap to identify, not permission to supply a plausible name, number, mechanism, or citation.
 
 These patterns guide editing; they do not establish AI authorship. Word-frequency findings concern populations in particular datasets, not the provenance of an individual passage. The hard bans below are house style for editable prose. Preserve verbatim quotations, code, identifiers, and mathematical notation; apply construction advice where it improves the text.
 
@@ -24,6 +26,7 @@ These are fine. Do not "fix" them:
 - Domain jargon: footgun, hot path, blast radius, plumbing, shim, happy path. These are how engineers talk.
 - Hedges on genuinely uncertain claims ("probably", "as far as I can tell"), when you state what would settle the question.
 - First person, short sentences, fragments in chat contexts.
+- Ordinary descriptions with inanimate subjects: "the table shows the failure counts", "the function expects an integer". Rewrite vague or theatrical agency, not technical subjects as a class.
 
 ## Hard bans
 
@@ -46,7 +49,9 @@ Judgment required. Full catalog with before/after pairs in [references/construct
 - Meta-narration: "Let me walk through", "I'll now explain". Just walk through it.
 - Tricolon padding: three parallel items where two (or one) carry the content. Cut to the ones that matter.
 - Engineered symmetry: counted headings, manufactured lesson counts, and mirror sentences that make different mechanisms sound equivalent. Let the content determine the list and preserve qualifications in comparisons.
-- Bold-label bullets ("**Value:** ...", "**Risk:** ...") when plain sentences would read fine. Keep labels only in structured artifacts like review checklists or backport templates where a reader scans for the label.
+- Labels before observations ("**Value:** ...", "The diagnosis is a coordination failure") when the label replaces an explanation or repeats it. State the observation. Keep labels that readers use to scan, compare, or identify a defined category.
+- Delayed subjects: "The sixth is not", "the one gap that matters". Name the row, result, or condition from context; keep pronouns and ellipsis when their referents are already clear.
+- Coy or abstract headings: "The one gap that clears the bar", "Compatibility implications". Name the section's topic or finding so the heading works in a table of contents.
 - Intensity hedges: "genuinely", "honestly", "frankly", "quite", "really". Delete; the sentence keeps its meaning.
 - Vague amplifiers: "significantly", "dramatically", "massively" with no number attached. Give the number or drop the claim.
 - Coinage tics: "X-adjacent", "Y-shaped", "Z-flavored". Name the actual relationship.
@@ -57,6 +62,8 @@ Judgment required. Full catalog with before/after pairs in [references/construct
 - User instructions phrased as descriptions of keys or buttons: "Enter opens it", "the Retry button runs the job again". Say what to do: "Enter to open", "Click Retry to run the job again". Keep ordinary descriptions of system behavior. See [the examples and scope](references/constructions.md#user-instructions-phrased-as-behavior-descriptions).
 - Summary pivots: "So:", "In short,", "Bottom line:", "The upshot:". Cut redundant restatements; retain summaries that help the reader navigate a long argument.
 - Both-sides reflex: a "That said," / "To be fair," appended to every judgment. Keep one only when the counterpoint changes what the reader should do.
+- Compressed syntax: unfamiliar noun stacks, missing connectors, and long asides between subject and verb. Expand them when that makes the relationship easier to read; fewer words are not always clearer.
+- Unsupported certainty: "provably safe", "nothing can fail", "fully verified" without the proof, scope, or check. State what the evidence establishes. Keep precise verification terms when the check supports them.
 
 ## Model-specific tics
 
@@ -68,12 +75,13 @@ Curated lists in [references/phrases.md](references/phrases.md), split by family
 
 ## The pass
 
-1. Search pass: resolve [references/greps.txt](references/greps.txt) relative to this skill directory, then run `rg -n -i -f /absolute/path/to/fix-slop/references/greps.txt draft.md`. For text already in the conversation, inspect it directly. Fix each hit or consciously keep it; the patterns flag candidates for review.
-2. Construction pass: read the relevant catalog entries and inspect each paragraph for padding, staged objections, unsupported connections, or lost qualifications. A paragraph may need no edits.
-3. Repetition pass for longer drafts: look across paragraphs for repeated metaphors, question-and-answer staging, tutorial headings, roadmaps, caveats, and recaps. Cut duplication that adds no context or navigation value; do not mechanically vary established terminology.
-4. Read-aloud and meaning pass: rewrite press-release cadence, then compare the result with the original. Check that claims, conditions, distinctions, and voice survived.
-5. Done when: no applicable hard-ban hits remain, kept flags have a reason, and the edit preserves the substance. Flag material issues you could not resolve without guessing or research outside the task.
+1. Context pass: identify what the intended reader needs to learn or do. If the point is unclear, identify the missing claim; sentence edits alone will not supply it. Restructure only within the requested scope. For replies, use the visible conversation to avoid repeating agreed background. For standalone documentation, check that the text makes sense without knowing the previous version.
+2. Search pass: resolve [references/greps.txt](references/greps.txt) relative to this skill directory, then run `rg -n -i -f /absolute/path/to/fix-slop/references/greps.txt draft.md`. For text already in the conversation, inspect it directly. Fix each hit or consciously keep it; the patterns flag candidates for review. A clean scan does not replace reading.
+3. Construction pass: read the relevant catalog entries and inspect each paragraph for padding, staged objections, unsupported connections, or lost qualifications. Include titles, headings, opening sentences, and closers. A paragraph may need no edits.
+4. Repetition pass for longer drafts: look across paragraphs for repeated metaphors, sentence openings, fragment runs, question-and-answer staging, roadmaps, caveats, and recaps. Cut duplication that adds no context or navigation value; do not mechanically vary established terminology or impose uniform sentence lengths.
+5. Read-aloud and meaning pass: rewrite press-release cadence and awkward compression, then compare claims with the original. Check names, numbers, quotations, citations, link targets, negations, rankings, scope, simultaneity, and conditions attached to hedges. "The largest" and "one of the largest" make different claims. Preserve confidence where the evidence supports it.
+6. Done when: no applicable hard-ban hits remain, kept flags have a reason, and the edit preserves the substance and voice. Report contradictions or unsupported inferences encountered during the edit instead of silently choosing a factual correction. A style pass does not require new evidence for every uncited factual statement.
 
 ## What this skill does not do
 
-It does not shorten for its own sake, add informality, or inject personality. A dry, precise comment with zero tells is the goal. If the input is already clean, say so and change nothing.
+It does not shorten for its own sake, add informality, inject personality, or soften supported claims. The goal is clear, precise prose in the author's register. If the input is already clean, say so and change nothing.
