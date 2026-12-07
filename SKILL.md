@@ -64,6 +64,7 @@ Judgment required. Full catalog with before/after pairs in [references/construct
 - Both-sides reflex: a "That said," / "To be fair," appended to every judgment. Keep one only when the counterpoint changes what the reader should do.
 - Compressed syntax: unfamiliar noun stacks, missing connectors, and long asides between subject and verb. Expand them when that makes the relationship easier to read; fewer words are not always clearer.
 - Unsupported certainty: "provably safe", "nothing can fail", "fully verified" without the proof, scope, or check. State what the evidence establishes. Keep precise verification terms when the check supports them.
+- Unsupported hedging: "only a few" when the count is zero, or "mostly" when the claim covers every case. Preserve the supported quantity and scope; do not imply exceptions merely to sound cautious. Keep real uncertainty and limits on what was checked. See [hedges that change quantity or scope](references/constructions.md#hedges-that-change-quantity-or-scope).
 
 ## Model-specific tics
 

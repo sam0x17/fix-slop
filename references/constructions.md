@@ -215,6 +215,32 @@ After:
 
 Name the check and its scope. Keep "byte-identical" when the bytes were compared, "silently" when the absence of a log or notification is established, and universal negatives over a bounded, checked set. Do not replace supported certainty with extra hedges.
 
+## Hedges that change quantity or scope
+
+Shapes: "there are only few" or "only a few" when the intended count is zero; "mostly there is", "generally", or "usually" when the supported claim is "in all cases".
+
+The problem: a vague qualifier changes the claim while sounding cautious. "A few" implies a nonzero count; "mostly" leaves exceptions open. Neither faithfully reports an established zero or universal result.
+
+Rewrite: use "none", "all", "every", or the exact count when the available evidence or stated rule supports it. Preserve the population, time period, and conditions the claim applies to.
+
+Given an inspection of all 12 configured endpoints that found zero using TLS:
+
+Before:
+> Only a few of the 12 configured endpoints use TLS.
+
+After:
+> None of the 12 configured endpoints use TLS.
+
+Given a requirement that applies to every request:
+
+Before:
+> A signature is mostly required.
+
+After:
+> Every request requires a signature.
+
+Keep "a few" when there are some, "mostly" when there are exceptions, and uncertainty when the evidence is incomplete. "No failures in the 20 observed runs" does not establish "no failures are possible". If the intended scope or count is unknown, flag the ambiguity instead of mechanically replacing a hedge with an absolute.
+
 ## Compressed syntax
 
 Shapes: unfamiliar stacks of nouns, an improvised verb that hides a relationship, a missing "that" that makes a clause hard to parse, or a long insertion separating a subject from its verb.
